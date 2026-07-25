@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+
+    <changeSet id="sms-voice-details-001" author="Arpit" runOnChange="true">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <tableExists tableName="tblcustsmsdtls"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="tblcustsmsdtls">
+            <column name="smsdtlsid" type="bigint">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="custsmsdtls_smsdtlsid_pk"
+                             unique="true"
+                             uniqueConstraintName="custsmsdtls_smsdtlsid_unq"/>
+            </column>
+            <column name="custid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="planid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="custpackageid" type="int"/>
+            <column name="smstype" type="varchar(50)"/>
+            <column name="totalsms" type="decimal(20,4)"/>
+            <column name="usedsms" type="decimal(20,4)"/>
+            <column name="createdbystaffid" type="decimal(20,0)"/>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+
+        </createTable>
+
+        <addAutoIncrement tableName="tblcustsmsdtls"
+                          columnName="smsdtlsid"
+                          columnDataType="bigint"
+                          startWith="1"
+                          incrementBy="1"/>
+
+    </changeSet>
+
+    <changeSet id="sms-voice-details-002" author="Arpit" runOnChange="true">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <not>
+                <tableExists tableName="tblcustvoicedtls"/>
+            </not>
+        </preConditions>
+        <createTable tableName="tblcustvoicedtls">
+            <column name="voicedtlsid" type="bigint">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="custvoicedtls_voicedtlsid_pk"
+                             unique="true"
+                             uniqueConstraintName="custvoicedtls_voicedtlsid_unq"/>
+            </column>
+            <column name="custid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="planid" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="custpackageid" type="int"/>
+            <column name="voicetype" type="varchar(50)"/>
+            <column name="totalvoice" type="decimal(20,4)"/>
+            <column name="usedvoice" type="decimal(20,4)"/>
+            <column name="createdbystaffid" type="decimal(20,0)"/>
+            <column name="createdate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lastmodifiedbystaffid" type="decimal(20,0)"/>
+            <column name="lastmodifieddate" type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="createbyname" type="varchar(100)"/>
+            <column name="updatebyname" type="varchar(100)"/>
+        </createTable>
+
+        <addAutoIncrement tableName="tblcustvoicedtls"
+                          columnName="voicedtlsid"
+                          columnDataType="bigint"
+                          startWith="1"
+                          incrementBy="1"/>
+
+    </changeSet>
+
+<!--    <changeSet id="sms-voice-details-003" author="Arpit" runOnChange="true">-->
+<!--        <preConditions onFail="MARK_RAN" onError="HALT">-->
+<!--            <not>-->
+<!--                <columnExists tableName="tblcustvoicedtls" columnName="pulse"/>-->
+<!--            </not>-->
+<!--        </preConditions>-->
+
+<!--        <addColumn tableName="tblcustvoicedtls">-->
+<!--            <column name="pulse" type="varchar(50)"/>-->
+<!--        </addColumn>-->
+<!--    </changeSet>-->
+
+    <changeSet id="MNP007062601" author="mansi">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <and>
+                <tableExists tableName="tblcustsmsdtls"/>
+                <columnExists tableName="tblcustsmsdtls" columnName="createbyname"/>
+                <columnExists tableName="tblcustsmsdtls" columnName="updatebyname"/>
+            </and>
+        </preConditions>
+
+        <renameColumn
+                tableName="tblcustsmsdtls"
+                oldColumnName="createbyname"
+                newColumnName="createdby"
+                columnDataType="varchar(100)"/>
+
+        <renameColumn
+                tableName="tblcustsmsdtls"
+                oldColumnName="updatebyname"
+                newColumnName="lastmodifiedby"
+                columnDataType="varchar(100)"/>
+
+    </changeSet>
+    <changeSet id="MNP007062602" author="mansi">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <and>
+                <tableExists tableName="tblcustvoicedtls"/>
+                <columnExists tableName="tblcustvoicedtls" columnName="createbyname"/>
+                <columnExists tableName="tblcustvoicedtls" columnName="updatebyname"/>
+            </and>
+        </preConditions>
+
+        <renameColumn
+                tableName="tblcustvoicedtls"
+                oldColumnName="createbyname"
+                newColumnName="createdby"
+                columnDataType="varchar(100)"/>
+
+        <renameColumn
+                tableName="tblcustvoicedtls"
+                oldColumnName="updatebyname"
+                newColumnName="lastmodifiedby"
+                columnDataType="varchar(100)"/>
+
+    </changeSet>
+    <changeSet id="MNP007062603" author="mansi">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <and>
+                <tableExists tableName="tblcustsmsdtls"/>
+                <columnExists tableName="tblcustsmsdtls" columnName="lastmodifieddate"/>
+            </and>
+        </preConditions>
+
+        <renameColumn
+                tableName="tblcustsmsdtls"
+                oldColumnName="lastmodifieddate"
+                newColumnName="lastmodificationdate"
+                columnDataType="TIMESTAMP"/>
+
+    </changeSet>
+    <changeSet id="sms-voice-details-007" author="mansi">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <and>
+                <tableExists tableName="tblcustvoicedtls"/>
+                <columnExists tableName="tblcustvoicedtls" columnName="lastmodifieddate"/>
+            </and>
+        </preConditions>
+
+        <renameColumn
+                tableName="tblcustvoicedtls"
+                oldColumnName="lastmodifieddate"
+                newColumnName="lastmodificationdate"
+                columnDataType="TIMESTAMP"/>
+
+    </changeSet>
+
+    <changeSet id="ZSS0080626001" author="INTL049" runOnChange="true">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <columnExists tableName="tblcustvoicedtls" columnName="pulse"/>
+        </preConditions>
+
+        <dropColumn tableName="tblcustvoicedtls" columnName="pulse"/>
+    </changeSet>
+</databaseChangeLog>
+

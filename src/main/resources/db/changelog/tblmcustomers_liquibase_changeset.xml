@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="ocs-tblcustomers-add-accountnumber" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustomers" columnName="accountnumber"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="tblcustomers">
+            <column name="accountnumber" type="varchar(100)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustpackagerel-add-is_hold" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustpackagerel"
+                              columnName="is_hold"/>
+            </not>
+        </preConditions>
+
+        <addColumn tableName="tblcustpackagerel">
+            <column name="is_hold"
+                    type="BIT(1)"
+                    defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustpackagerel-add-service_id" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustpackagerel"
+                              columnName="service_id"/>
+            </not>
+        </preConditions>
+
+        <addColumn tableName="tblcustpackagerel">
+            <column name="service_id" type="INT"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustpackagerel-add-custservicemappingid" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustpackagerel"
+                              columnName="custservicemappingid"/>
+            </not>
+        </preConditions>
+
+        <addColumn tableName="tblcustpackagerel">
+            <column name="custservicemappingid" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustpackagerel-add-bill_to" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustpackagerel"
+                              columnName="bill_to"/>
+            </not>
+        </preConditions>
+
+        <addColumn tableName="tblcustpackagerel">
+            <column name="bill_to" type="VARCHAR(25)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustpackagerel-add-is_invoice_to_org" author="arpit">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tblcustpackagerel"
+                              columnName="is_invoice_to_org"/>
+            </not>
+        </preConditions>
+
+        <addColumn tableName="tblcustpackagerel">
+            <column name="is_invoice_to_org"
+                    type="BIT(1)"
+                    defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustomers-altmobile-varchar-12" author="sailesh">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <columnExists tableName="tblcustomers" columnName="altmobile"/>
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM information_schema.columns
+                WHERE table_schema = DATABASE()
+                  AND table_name = 'tblcustomers'
+                  AND column_name = 'altmobile'
+                  AND column_type = 'varchar(12)'
+            </sqlCheck>
+        </preConditions>
+        <comment>Align tblcustomers.altmobile length with savbillcpm by increasing varchar(10) to varchar(12).</comment>
+        <modifyDataType tableName="tblcustomers"
+                        columnName="altmobile"
+                        newDataType="varchar(12)"/>
+    </changeSet>
+
+    <changeSet id="ocs-tblcustomers-cafno-nullable" author="sailesh">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <columnExists tableName="tblcustomers" columnName="cafno"/>
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*)
+                FROM information_schema.columns
+                WHERE table_schema = DATABASE()
+                  AND table_name = 'tblcustomers'
+                  AND column_name = 'cafno'
+                  AND is_nullable = 'NO'
+            </sqlCheck>
+        </preConditions>
+        <comment>Allow tblcustomers.cafno to be null because CPM can send customers without CAF number.</comment>
+        <dropNotNullConstraint tableName="tblcustomers"
+                               columnName="cafno"
+                               columnDataType="varchar(40)"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd
+http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-3.8.xsd">
+
+
+    <!-- Remove old entries from the table -->
+    <changeSet id="ROLE000001" author="AKSHAY MEWADA">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="tblmrole"/>
+        </preConditions>
+        <sql>
+            DELETE FROM tblmrole;
+        </sql>
+    </changeSet>
+
+    <!-- Adding default roles -->
+<!--    <changeSet id="ROLE0000002" author="AKSHAY MEWADA" runOnChange="true">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <sqlCheck expectedResult="0">-->
+<!--                SELECT COUNT(*) FROM tblmrole WHERE name='Admin' and mvnoid = 1;-->
+<!--            </sqlCheck>-->
+<!--        </preConditions>-->
+<!--        <insert tableName="tblmrole">-->
+<!--            <column name="mvnoid" value="1"/>-->
+<!--            <column name="roleid" valueNumeric="1"></column>-->
+<!--            <column name="name" value="Admin"></column>-->
+<!--        </insert>-->
+<!--    </changeSet>-->
+<!--    <changeSet  id="SC0000000004" author="Shubham Chechani">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <sqlCheck expectedResult="0">-->
+<!--                SELECT COUNT(*) FROM tblmrole WHERE name='NOC_Role';-->
+<!--            </sqlCheck>-->
+<!--        </preConditions>-->
+<!--        <insert tableName="tblmrole">-->
+<!--            <column name="mvnoid" value="1"/>-->
+<!--            <column name="roleid" valueNumeric="3"></column>-->
+<!--            <column name="name" value="NOC_Role"></column>-->
+<!--        </insert>-->
+<!--    </changeSet>-->
+<!--    <changeSet  id="SC0000000005" author="Shubham Chechani">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <sqlCheck expectedResult="0">-->
+<!--                SELECT COUNT(*) FROM tblmrole WHERE name='Support_Role';-->
+<!--            </sqlCheck>-->
+<!--        </preConditions>-->
+<!--        <insert tableName="tblmrole">-->
+<!--            <column name="mvnoid" value="1"/>-->
+<!--            <column name="roleid" valueNumeric="4"></column>-->
+<!--            <column name="name" value="Support_Role"></column>-->
+<!--        </insert>-->
+<!--    </changeSet>-->
+<!--    <changeSet  id="SC0000000006" author="Shubham Chechani">-->
+<!--        <preConditions onFail="MARK_RAN">-->
+<!--            <sqlCheck expectedResult="0">-->
+<!--                SELECT COUNT(*) FROM tblmrole WHERE name='Franchise_Role';-->
+<!--            </sqlCheck>-->
+<!--        </preConditions>-->
+<!--        <insert tableName="tblmrole">-->
+<!--            <column name="mvnoid" value="1"/>-->
+<!--            <column name="roleid" valueNumeric="5"></column>-->
+<!--            <column name="name" value="Franchise_Role"></column>-->
+<!--        </insert>-->
+<!--    </changeSet>-->
+    <!--    Update Role in Master Table-->
+    <changeSet id="VKACL0000001" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=1;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2  where roleid=1;</sql>
+    </changeSet>
+    <changeSet id="VKACL0000002" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=2;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2  where roleid=2;</sql>
+    </changeSet>
+    <changeSet id="VKACL0000003" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=3;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2  where roleid=3;</sql>
+    </changeSet>
+    <changeSet id="VKACL0000004" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=4;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2 where roleid=4;</sql>
+    </changeSet>
+    <changeSet id="VKACL0000005" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=5;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2  where roleid=5;</sql>
+    </changeSet>
+    <changeSet id="VKACL0000006" author="Varun Kumar">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from  tblmrole where roleid=6;
+            </sqlCheck>
+        </preConditions>
+        <sql>UPDATE tblmrole set  MVNOID=2 where roleid=6; </sql>
+    </changeSet>
+</databaseChangeLog>
+

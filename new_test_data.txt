@@ -1,0 +1,212 @@
+Real time data for retail voice development (End to end CCR Call Flow):
+Here, I am providing the sql queries about the data I am using behind the unit testing of whole flow as follows,
+
+CUSTOMERS:
+
+INSERT INTO telco_ocs.tblcustomers
+(custid, username, password, firstname, lastname, email, cstatus, last_login_time, failcount, last_password_change, accountnumber, accounttype, birthdate, country, cui, customertype, gender, imsi, phone, subscriberpackage, subscriberpackageid, createdate, expirydate, laststatuschangedate, NEXTBILLDATE, LASTBILLDATE, BILLDAY, outstandingbalance, partnerid, ASNNumber, BNGRouterInterface, BNGRouterName, IPPrefixes, IPV6Prefixes, LANIP, LANIPV6, LLAccountID, LLConnectionType, LLExpiryDate, LLMedium, LLServiceID, MACADDRESS, PeerIP, POOLIP, QOS, RDExport, RDValue, VLANID, VRFName, VSIID, VSIName, WANIP, WANIPV6, billentityname, purchaseorder, remarks, addparam1, addparam2, addparam3, addparam4, parentcustid, invoiceoption, oldpassword1, oldpassword2, oldpassword3, firstactivationdate, allowedipaddrs, selfcarepwd, title, custname, contactperson, cafno, pan, gst, aadhar, mactelflag, mobile, altmobile, altphone, altemail, fax, resellerid, salesrepid, deposit, voicesrvtype, didno, childdidno, intercomno, intercomgrp, onlinerenewalflag, voipenableflag, custcategory, walletbalance, networktype, oltslotid, oltportid, strconntype, stroltname, strslotname, strportname, createdbystaffid, lastmodifiedbystaffid, servicearea_id, network_device_id, onuid, is_deleted, defaultpoolid, otp, otpvalidate, createbyname, updatebyname, lastmodifieddate, latitude, longitude, url, gis_code, voiceProvision, salesremark, servicetype, previous_caf_approver, next_caf_approver, caf_approve_status, MVNOID, calendartype, invoice_type, nas_port, framed_ip, framed_ip_bind, ip_pool_name_bind, BUID, maxconcurrentsession, gatewayip, skipnetconf, rdimport, mvno_deactivation_flag, ipv4, ipv6, vlan, nas_port_id, nas_ip_address, framed_ipv6_address, delegatedprefix, framedroute, mac_provision, mac_auth_enable, framed_ip_netmask, framed_ipv6_prefix, primary_dns, primary_ipv6_dns, secondary_ipv6_dns, secondary_dns, macretentionperiod, macretentionunit, nextquotaresetdate, blockno)
+VALUES(11389, 'testuser1', 'password123', 'Test', 'User1', 'test1@example.com', 'Active', '2026-02-13 10:51:40', 0, '2026-02-13 10:51:40', 'ACC001', NULL, '2026-02-13 10:51:40', NULL, NULL, 'Postpaid', NULL, NULL, '9876543210', NULL, NULL, '2026-02-13 10:51:40', NULL, '2026-02-13 10:51:40', '2026-02-13 00:00:00', '2026-02-13 00:00:00', NULL, 0.0000, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13 10:51:40', NULL, NULL, 'Mr', 'Test User1', 'Test User1', 'CAF001', NULL, NULL, NULL, 0, '9876543210', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'VOICE', NULL, NULL, NULL, NULL, 0, 0, 'STANDARD', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 0, NULL, NULL, NULL, 'SYSTEM', 'SYSTEM', '2026-02-13 10:51:40', NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 1, 'English', 'English', '0.0.0.0', '0.0.0.0', NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13', NULL);
+INSERT INTO telco_ocs.tblcustomers
+(custid, username, password, firstname, lastname, email, cstatus, last_login_time, failcount, last_password_change, accountnumber, accounttype, birthdate, country, cui, customertype, gender, imsi, phone, subscriberpackage, subscriberpackageid, createdate, expirydate, laststatuschangedate, NEXTBILLDATE, LASTBILLDATE, BILLDAY, outstandingbalance, partnerid, ASNNumber, BNGRouterInterface, BNGRouterName, IPPrefixes, IPV6Prefixes, LANIP, LANIPV6, LLAccountID, LLConnectionType, LLExpiryDate, LLMedium, LLServiceID, MACADDRESS, PeerIP, POOLIP, QOS, RDExport, RDValue, VLANID, VRFName, VSIID, VSIName, WANIP, WANIPV6, billentityname, purchaseorder, remarks, addparam1, addparam2, addparam3, addparam4, parentcustid, invoiceoption, oldpassword1, oldpassword2, oldpassword3, firstactivationdate, allowedipaddrs, selfcarepwd, title, custname, contactperson, cafno, pan, gst, aadhar, mactelflag, mobile, altmobile, altphone, altemail, fax, resellerid, salesrepid, deposit, voicesrvtype, didno, childdidno, intercomno, intercomgrp, onlinerenewalflag, voipenableflag, custcategory, walletbalance, networktype, oltslotid, oltportid, strconntype, stroltname, strslotname, strportname, createdbystaffid, lastmodifiedbystaffid, servicearea_id, network_device_id, onuid, is_deleted, defaultpoolid, otp, otpvalidate, createbyname, updatebyname, lastmodifieddate, latitude, longitude, url, gis_code, voiceProvision, salesremark, servicetype, previous_caf_approver, next_caf_approver, caf_approve_status, MVNOID, calendartype, invoice_type, nas_port, framed_ip, framed_ip_bind, ip_pool_name_bind, BUID, maxconcurrentsession, gatewayip, skipnetconf, rdimport, mvno_deactivation_flag, ipv4, ipv6, vlan, nas_port_id, nas_ip_address, framed_ipv6_address, delegatedprefix, framedroute, mac_provision, mac_auth_enable, framed_ip_netmask, framed_ipv6_prefix, primary_dns, primary_ipv6_dns, secondary_ipv6_dns, secondary_dns, macretentionperiod, macretentionunit, nextquotaresetdate, blockno)
+VALUES(11390, 'testuser2', 'password123', 'Test2', 'User2', 'test2@example.com', 'Active', '2026-02-13 11:10:25', 0, '2026-02-13 11:10:25', 'ACC002', NULL, '2026-02-13 11:10:25', NULL, NULL, 'Postpaid', NULL, NULL, '8888777766', NULL, NULL, '2026-02-13 11:10:25', NULL, '2026-02-13 11:10:25', '2026-02-13 00:00:00', '2026-02-13 00:00:00', NULL, 0.0000, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13 11:10:25', NULL, NULL, 'Mr', 'Test User2', 'Test User2', 'CAF002', NULL, NULL, NULL, 0, '8888777766', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'VOICE', NULL, NULL, NULL, NULL, 0, 0, 'STANDARD', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 0, NULL, NULL, NULL, 'SYSTEM', 'SYSTEM', '2026-02-13 11:10:25', NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 1, 'English', 'English', '0.0.0.0', '0.0.0.0', NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13', NULL);
+INSERT INTO telco_ocs.tblcustomers
+(custid, username, password, firstname, lastname, email, cstatus, last_login_time, failcount, last_password_change, accountnumber, accounttype, birthdate, country, cui, customertype, gender, imsi, phone, subscriberpackage, subscriberpackageid, createdate, expirydate, laststatuschangedate, NEXTBILLDATE, LASTBILLDATE, BILLDAY, outstandingbalance, partnerid, ASNNumber, BNGRouterInterface, BNGRouterName, IPPrefixes, IPV6Prefixes, LANIP, LANIPV6, LLAccountID, LLConnectionType, LLExpiryDate, LLMedium, LLServiceID, MACADDRESS, PeerIP, POOLIP, QOS, RDExport, RDValue, VLANID, VRFName, VSIID, VSIName, WANIP, WANIPV6, billentityname, purchaseorder, remarks, addparam1, addparam2, addparam3, addparam4, parentcustid, invoiceoption, oldpassword1, oldpassword2, oldpassword3, firstactivationdate, allowedipaddrs, selfcarepwd, title, custname, contactperson, cafno, pan, gst, aadhar, mactelflag, mobile, altmobile, altphone, altemail, fax, resellerid, salesrepid, deposit, voicesrvtype, didno, childdidno, intercomno, intercomgrp, onlinerenewalflag, voipenableflag, custcategory, walletbalance, networktype, oltslotid, oltportid, strconntype, stroltname, strslotname, strportname, createdbystaffid, lastmodifiedbystaffid, servicearea_id, network_device_id, onuid, is_deleted, defaultpoolid, otp, otpvalidate, createbyname, updatebyname, lastmodifieddate, latitude, longitude, url, gis_code, voiceProvision, salesremark, servicetype, previous_caf_approver, next_caf_approver, caf_approve_status, MVNOID, calendartype, invoice_type, nas_port, framed_ip, framed_ip_bind, ip_pool_name_bind, BUID, maxconcurrentsession, gatewayip, skipnetconf, rdimport, mvno_deactivation_flag, ipv4, ipv6, vlan, nas_port_id, nas_ip_address, framed_ipv6_address, delegatedprefix, framedroute, mac_provision, mac_auth_enable, framed_ip_netmask, framed_ipv6_prefix, primary_dns, primary_ipv6_dns, secondary_ipv6_dns, secondary_dns, macretentionperiod, macretentionunit, nextquotaresetdate, blockno)
+VALUES(11391, 'testuser3', 'password123', 'Test3', 'User3', 'test3@example.com', 'Active', '2026-02-13 11:10:28', 0, '2026-02-13 11:10:28', 'ACC003', NULL, '2026-02-13 11:10:28', NULL, NULL, 'Postpaid', NULL, NULL, '7777666655', NULL, NULL, '2026-02-13 11:10:28', NULL, '2026-02-13 11:10:28', '2026-02-13 00:00:00', '2026-02-13 00:00:00', NULL, 0.0000, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13 11:10:28', NULL, NULL, 'Mr', 'Test User3', 'Test User3', 'CAF003', NULL, NULL, NULL, 0, '7777666655', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'VOICE', NULL, NULL, NULL, NULL, 0, 0, 'STANDARD', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 0, NULL, NULL, NULL, 'SYSTEM', 'SYSTEM', '2026-02-13 11:10:28', NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 1, 'English', 'English', '0.0.0.0', '0.0.0.0', NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-13', NULL);
+
+----------------------------------------------------------------------------------------------------------------------------------------
+POSTPAIDPLAN:
+
+INSERT INTO telco_ocs.tblmpostpaidplan
+(POSTPAIDPLANID, NAME, DISPLAYNAME, PLANCODE, DESCRIPTION, PLANCATEGORY, MAXALLOWEDCHILD, STARTDATE, ENDDATE, QUOTA, QUOTAUNIT, UPLOADQOS, DOWNLOADQOS, STATUS, PLANSTATUS, CHILDQUOTA, CHILDQUOTAUNIT, SLICE, SLICEUNIT, PARAM1, PARAM2, PARAM3, ATTACHEDTOALLHOTSPOT, CREATEDATE, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, LASTMODIFIEDDATE, MVNOID, TAXID, serviceid, plantype, dbr, plangroup, validity, UPLOADTS, DOWNLOADTS, allowoverusage, saccode, quotatype, quotaunittime, quotatime, maxconcurrentsession, qospolicy_id, radiusprofile_id, offerprice, is_deleted, is_delete, quotadid, quotaintercom, quotaunitdid, quotaunitintercom, createbyname, updatebyname, taxamount, datacategory, quotarestinterval, unitsofvalidity, timebasepolicyid, chunk, use_quota, usage_quota_type, package_group_id, voice_flag, voice_quota, voice_unit, voice_rate_package_group, sms_flag, sms_quota, sms_unit, sms_rate_package_group)
+VALUES(56, 'Premium Voice Plan(NEW)', 'Premium Voice Plan(NEW)', 'Premium Voice Plan(NEW)', 'Premium Voice Plan(NEW)', 'Normal', NULL, '2026-03-01 00:00:00', '2026-03-07 00:00:00', NULL, NULL, NULL, NULL, 'NewActivation', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-03-01 01:33:53', NULL, NULL, '2026-03-01 01:33:53', 2, NULL, 4, 'Prepaid', 21192.8600, 'Registration and Renewal', 7, NULL, NULL, 1, NULL, 'Time', 'MIN', 30.0000, 1, 3, NULL, 148350.0000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 10350.0000, NULL, 'Weekly', 'Days', NULL, NULL, 0, 'TOTAL', 4, 1, 1800, 'SEC', 4, 0, NULL, NULL, NULL);
+INSERT INTO telco_ocs.tblmpostpaidplan
+(POSTPAIDPLANID, NAME, DISPLAYNAME, PLANCODE, DESCRIPTION, PLANCATEGORY, MAXALLOWEDCHILD, STARTDATE, ENDDATE, QUOTA, QUOTAUNIT, UPLOADQOS, DOWNLOADQOS, STATUS, PLANSTATUS, CHILDQUOTA, CHILDQUOTAUNIT, SLICE, SLICEUNIT, PARAM1, PARAM2, PARAM3, ATTACHEDTOALLHOTSPOT, CREATEDATE, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, LASTMODIFIEDDATE, MVNOID, TAXID, serviceid, plantype, dbr, plangroup, validity, UPLOADTS, DOWNLOADTS, allowoverusage, saccode, quotatype, quotaunittime, quotatime, maxconcurrentsession, qospolicy_id, radiusprofile_id, offerprice, is_deleted, is_delete, quotadid, quotaintercom, quotaunitdid, quotaunitintercom, createbyname, updatebyname, taxamount, datacategory, quotarestinterval, unitsofvalidity, timebasepolicyid, chunk, use_quota, usage_quota_type, package_group_id, voice_flag, voice_quota, voice_unit, voice_rate_package_group, sms_flag, sms_quota, sms_unit, sms_rate_package_group)
+VALUES(57, 'Standard Voice Plan(NEW)', 'Standard Voice Plan(NEW)', 'Standard Voice Plan(NEW)', 'Standard Voice Plan(NEW)', 'Normal', NULL, '2026-03-01 00:00:00', '2026-03-07 00:00:00', NULL, NULL, NULL, NULL, 'NewActivation', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-03-01 01:35:46', NULL, NULL, '2026-03-01 01:35:46', 2, NULL, 4, 'Prepaid', 29485.7100, 'Registration and Renewal', 7, NULL, NULL, 1, NULL, 'Time', 'MIN', 20.0000, 1, 3, NULL, 206400.0000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 14400.0000, NULL, 'Weekly', 'Days', NULL, NULL, 0, 'TOTAL', 4, 1, 1200, 'SEC', 4, 0, NULL, NULL, NULL);
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+PLANGROUP:
+
+INSERT INTO telco_ocs.tblmplangroup
+(plangroupid, plangroupname, status, MVNOID, plantype, planmode, is_deleted, dbr, BUID, plangrouptype, PLANCATEGORY, next_team_hir_mapping, next_staff, accessibility, allowdiscount, offerprice, plan_currency_balance, template_id, invoicetoorg, requiredapproval, mvnoName, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, CREATEDATE, LASTMODIFIEDDATE, createdby, lastmodifiedby, lastmodificationdate, mvno_name)
+VALUES(23, 'Premium Plan Group', 'NewActivation', 2, 'Prepaid', 'NORMAL', 0, NULL, NULL, 'Registration and Renewal', 'Normal', NULL, NULL, NULL, 0, 354750.0, 100.0, NULL, NULL, NULL, NULL, 'SYSTEM', 'SYSTEM', NULL, NULL, '2026-03-03 01:44:29', '2026-03-03 01:44:29', NULL, NULL, '2026-03-03 20:13:48', NULL);
+--------------------------------------------------------------------------------------------------------------------------------------------
+PLANGROUP MAPPING:
+
+INSERT INTO telco_ocs.tblmplangroupmapping
+(plangroupmappingid, postpaidplanid, plangroupid, service, MVNOID, is_deleted, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, CREATEDATE, LASTMODIFIEDDATE, createdby, lastmodifiedby, lastmodificationdate, newofferprice)
+VALUES(45, 56, 23, 'TIME', 2, 0, 'SYSTEM', 'SYSTEM', NULL, NULL, '2026-03-03 01:44:52', '2026-03-03 01:44:52', NULL, NULL, '2026-03-04 01:15:47', 148350.0);
+INSERT INTO telco_ocs.tblmplangroupmapping
+(plangroupmappingid, postpaidplanid, plangroupid, service, MVNOID, is_deleted, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, CREATEDATE, LASTMODIFIEDDATE, createdby, lastmodifiedby, lastmodificationdate, newofferprice)
+VALUES(46, 57, 23, 'TIME', 2, 0, 'SYSTEM', 'SYSTEM', NULL, NULL, '2026-03-03 01:44:56', '2026-03-03 01:44:55', NULL, NULL, '2026-03-04 01:15:47', 206400.0);
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
+CUSTPACKAGEREL (MULTI-PLAN SETUP FOR UNIT TESTING):
+
+-- ============================================================================
+-- MULTI-PLAN CUSTOMER SETUP FOR TBLCUSTPACKAGEREL TABLE
+-- ============================================================================
+-- 
+-- Purpose: Bind multiple voice plans to same customers with priority-based selection
+-- Priority: 100 (highest) -> 99 -> 98 -> ... (lowest)
+-- 
+-- Entity: CustPlanMappping (TBLCUSTPACKAGEREL)
+-- Key Fields:
+--   - custpackageid: Unique identifier (auto-generated)
+--   - custid: Customer ID
+--   - planid: Plan ID (POSTPAIDPLANID from tblmpostpaidplan)
+--   - priority: Plan priority (100=highest, 99, 98, ...)
+--   - service: Service type (TIME for voice)
+--   - status: Plan status (Active)
+--   - startdate: Plan start date
+--   - enddate: Plan end date
+--   - expirydate: Plan expiry date
+--   - custPlanStatus: Customer plan status (Active)
+-- 
+-- Unit Test Scenarios:
+-- 1. Customer 11389: 3 plans with priorities [100, 99, 98]
+--    - Priority 100: Plan 56 (Premium Voice Plan)
+--    - Priority 99: Plan 57 (Standard Voice Plan)
+--    - Priority 98: Plan 56 (Premium Voice Plan - fallback)
+--
+-- 2. Customer 11390: 3 plans with priorities [100, 99, 98]
+--    - Priority 100: Plan 57 (Standard Voice Plan)
+--    - Priority 99: Plan 56 (Premium Voice Plan)
+--    - Priority 98: Plan 57 (Standard Voice Plan - fallback)
+--
+-- 3. Customer 11391: 3 plans with priorities [100, 99, 98]
+--    - Priority 100: Plan 56 (Premium Voice Plan)
+--    - Priority 99: Plan 57 (Standard Voice Plan)
+--    - Priority 98: Plan 56 (Premium Voice Plan - fallback)
+-- 
+-- ============================================================================
+
+-- ============================================================================
+-- 1. CUSTOMER 11389 - MULTIPLE VOICE PLANS WITH DESCENDING PRIORITY
+-- ============================================================================
+
+-- Plan 1: Priority 100 (Highest) - Premium Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11389, 56, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 100,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 2: Priority 99 - Standard Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11389, 57, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 99,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 3: Priority 98 - Fallback Plan (Premium Voice Plan)
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11389, 56, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 98,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- ============================================================================
+-- 2. CUSTOMER 11390 - MULTIPLE VOICE PLANS WITH DESCENDING PRIORITY
+-- ============================================================================
+
+-- Plan 1: Priority 100 (Highest) - Standard Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11390, 57, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 100,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 2: Priority 99 - Premium Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11390, 56, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 99,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 3: Priority 98 - Fallback Plan (Standard Voice Plan)
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11390, 57, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 98,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- ============================================================================
+-- 3. CUSTOMER 11391 - MULTIPLE VOICE PLANS WITH DESCENDING PRIORITY
+-- ============================================================================
+
+-- Plan 1: Priority 100 (Highest) - Premium Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11391, 56, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 100,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 2: Priority 99 - Standard Voice Plan
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11391, 57, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 99,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+-- Plan 3: Priority 98 - Fallback Plan (Premium Voice Plan)
+INSERT INTO telco_ocs.TBLCUSTPACKAGEREL
+(custid, planid, service, startdate, enddate, expirydate, status, custPlanStatus, priority, 
+ cust_plan_status, createbyname, updatebyname, CREATEDBYSTAFFID, LASTMODIFIEDBYSTAFFID, is_delete)
+VALUES 
+(11391, 56, 'TIME', '2026-03-01 00:00:00', '2026-03-07 00:00:00', '2026-03-07 00:00:00', 'Active', 'Active', 98,
+ 'Active', 'SYSTEM', 'SYSTEM', 1, 1, 0);
+
+----------------------------------------------------------------------------------------------------------------------------------------
+VERIFICATION QUERIES:
+
+-- View all customer plan mappings sorted by priority
+SELECT custid, planid, priority, service, status, custPlanStatus, startdate, enddate
+FROM telco_ocs.TBLCUSTPACKAGEREL
+WHERE custid IN (11389, 11390, 11391)
+ORDER BY custid, priority DESC;
+
+-- View customer 11389 plans in priority order (should resolve to Plan 56 - Premium Voice Plan)
+SELECT custid, planid, priority, service, status
+FROM telco_ocs.TBLCUSTPACKAGEREL
+WHERE custid = 11389
+ORDER BY priority DESC;
+
+-- View customer 11390 plans in priority order (should resolve to Plan 57 - Standard Voice Plan)
+SELECT custid, planid, priority, service, status
+FROM telco_ocs.TBLCUSTPACKAGEREL
+WHERE custid = 11390
+ORDER BY priority DESC;
+
+-- View customer 11391 plans in priority order (should resolve to Plan 56 - Premium Voice Plan)
+SELECT custid, planid, priority, service, status
+FROM telco_ocs.TBLCUSTPACKAGEREL
+WHERE custid = 11391
+ORDER BY priority DESC;
+
+-- Plan resolution verification with plan details
+SELECT cpr.custid, 
+       cpr.planid, 
+       cpr.priority,
+       pp.NAME as plan_name,
+       pp.quotatime as voice_quota,
+       pp.quotaunittime as voice_unit,
+       pp.package_group_id as voice_rate_package_group,
+       cpr.service,
+       cpr.status
+FROM telco_ocs.TBLCUSTPACKAGEREL cpr
+LEFT JOIN telco_ocs.tblmpostpaidplan pp ON cpr.planid = pp.POSTPAIDPLANID
+WHERE cpr.custid IN (11389, 11390, 11391)
+ORDER BY cpr.custid, cpr.priority DESC;
+
+----------------------------------------------------------------------------------------------------------------------------------------

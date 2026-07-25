@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.telecom.ocs.grpc";
+option java_outer_classname = "OcsServiceProto";
+
+package ocs;
+
+// OCS Diameter Gateway Service
+service OCSDiameterGateway {
+  rpc ProcessCCRInitial(CCRInitialRequest) returns (CCAInitialResponse);
+  rpc ProcessCCRUpdate(CCRUpdateRequest) returns (CCAUpdateResponse);
+  rpc ProcessCCRTerminate(CCRTerminateRequest) returns (CCATerminateResponse);
+  rpc ProcessCCRSms(CCRSmsRequest) returns (CCASmsResponse);
+  rpc ProcessCCRSmsRefund(CCRSmsRefundRequest) returns (CCASmsRefundResponse);
+}
+
+// Common Types
+enum BalanceType {
+  MONETARY = 0;
+  NON_MONETARY = 1;
+}
+
+enum ServiceType {
+  VOICE = 0;
+  DATA = 1;
+  SMS = 2;
+}
+
+enum ResultCode {
+  SUCCESS = 0;
+  INSUFFICIENT_BALANCE = 1;
+  SUBSCRIBER_NOT_FOUND = 2;
+  RATE_PACKAGE_NOT_FOUND = 3;
+  SESSION_NOT_FOUND = 4;
+  INTERNAL_ERROR = 5;
+  PLAN_NOT_FOUND = 6;
+  CALL_SATTLED = 7;
+}
+
+// CCR-Initial Messages
+message CCRInitialRequest {
+  string session_id = 1;
+  string subscriber_id = 2;
+  string msisdn = 3;
+  string called_number = 4;
+  string category = 5;  // IVR, TOLL_FREE, STANDARD
+  string package_id = 6;
+  ServiceType service_type = 7;
+  int64 timestamp = 8;
+  string zone = 9;  // A-Circle, B-Circle, Metro
+}
+
+message CCAInitialResponse {
+  ResultCode result_code = 1;
+  string session_id = 2;
+  int32 granted_units = 3;  // seconds for voice, MB for data
+  int32 validity_time = 4;
+  BalanceType balance_type_used = 5;
+  double remaining_balance = 6;
+  double reserved_amount = 7;
+  string message = 8;
+  string error_reason = 9;
+}
+
+// CCR-Update Messages
+message CCRUpdateRequest {
+  string session_id = 1;
+  string subscriber_id = 2;
+  int32 used_units = 3;
+  int64 timestamp = 4;
+  bool reauth_required = 5;
+}
+
+message CCAUpdateResponse {
+  ResultCode result_code = 1;
+  string session_id = 2;
+  int32 granted_units = 3;
+  int32 validity_time = 4;
+  BalanceType balance_type_used = 5;
+  double remaining_balance = 6;
+  string message = 7;
+}
+
+// CCR-Terminate Messages
+message CCRTerminateRequest {
+  string session_id = 1;
+  string subscriber_id = 2;
+  int32 total_used_units = 3;
+  int64 timestamp = 4;
+  string termination_cause = 5;
+}
+
+message CCATerminateResponse {
+  ResultCode result_code = 1;
+  string session_id = 2;
+  double total_charge = 3;
+  int32 total_duration = 4;
+  BalanceType balance_type_used = 5;
+  double final_balance = 6;
+  string message = 7;
+}
+
+// CCR-SMS Messages (one-shot)
+message CCRSmsRequest {
+  string session_id = 1;
+  string subscriber_id = 2;
+  string msisdn = 3;
+  string called_number = 4;
+  ServiceType service_type = 5;
+  int64 timestamp = 6;
+  int32 message_count = 7;
+}
+
+message CCASmsResponse {
+  ResultCode result_code = 1;
+  string session_id = 2;
+  int32 granted_units = 3;
+  BalanceType balance_type_used = 4;
+  double remaining_balance = 5;
+  double total_charge = 6;
+  string message = 7;
+}
+
+// CCR-SMS Refund Messages
+message CCRSmsRefundRequest {
+  string session_id = 1;
+  string subscriber_id = 2;
+  string msisdn = 3;
+  int32 message_count = 4;
+  int64 timestamp = 5;
+  string refund_reason = 6;
+}
+
+message CCASmsRefundResponse {
+  ResultCode result_code = 1;
+  string session_id = 2;
+  double refunded_amount = 3;
+  double remaining_balance = 4;
+  string message = 5;
+}

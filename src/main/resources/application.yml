@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:9094}
+
+#http:
+  #port: ${PORT:9090}
+
+spring:
+  application:
+    name: TELCOOcsEngineBss-Service
+  autoconfigure:
+    exclude:
+      - net.devh.boot.grpc.server.autoconfigure.GrpcServerMetricAutoConfiguration
+      - net.devh.boot.grpc.client.autoconfigure.GrpcClientMetricAutoConfiguration
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        .jdbc.batch_size: 20
+        .order_inserts: true
+        .order_updates: true
+        .jdbc.fetch_size: 100
+eureka:
+  instance:
+    instance-id: ${spring.application.name}-${server.port}
+    prefer-ip-address: true
+  client:
+    fetchRegistry: true
+    register-with-eureka: true
+    serviceUrl:
+      defaultZone: http://127.0.0.1:8761/eureka/
+
+grpc:
+  server:
+    host: localhost
+    port: 9091
+    securityEnabled: false
+  client:
+    ocs-service:
+      address: static://localhost:9091
+      negotiationType: PLAINTEXT

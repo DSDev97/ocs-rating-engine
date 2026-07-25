@@ -1,0 +1,640 @@
+{
+  "info": {
+    "name": "OCS Rating Engine API",
+    "_postman_id": "ocs-rating-engine-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "Bearer <your_jwt_token>" }
+  ],
+  "item": [
+
+    {
+      "name": "Error Rate Request",
+      "item": [
+        {
+          "name": "Create Error Rate Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestName\": \"Error Rate Test\",\n  \"fetchQuery\": \"SELECT * FROM records WHERE status='ERROR'\",\n  \"status\": \"NEW\",\n  \"enable\": true,\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-12-31\",\n  \"parameters\": [\n    { \"parameterField\": \"field1\", \"parameterValue\": \"value1\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Error Rate Request",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestName\": \"Error Rate Test Updated\",\n  \"fetchQuery\": \"SELECT * FROM records WHERE status='ERROR'\",\n  \"status\": \"PROCESSING\",\n  \"enable\": true,\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-12-31\",\n  \"parameters\": [\n    { \"parameterField\": \"field1\", \"parameterValue\": \"value1\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Error Rate Request",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","1"] }
+          }
+        },
+        {
+          "name": "Fetch All Error Rate Requests",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests"] }
+          }
+        },
+        {
+          "name": "Fetch Error Rate Requests (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/page?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","page"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Search Error Rate Requests (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/search?status=NEW&page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","search"], "query": [{ "key": "status", "value": "NEW" }, { "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Search Error Rate Requests (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/search/all?status=NEW", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","search","all"], "query": [{ "key": "status", "value": "NEW" }] }
+          }
+        },
+        {
+          "name": "Edit Error Rate Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/error-rate-requests/editStatusAs/COMPLETED/for/REQ-001", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","error-rate-requests","editStatusAs","COMPLETED","for","REQ-001"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Pulse Management",
+      "item": [
+        {
+          "name": "Create Pulse",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/save", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","save"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ratePackageId\": 1,\n  \"pulseName\": \"Voice Pulse 60s\",\n  \"pulseUnit\": \"SECONDS\",\n  \"pulseValue\": 60.0,\n  \"ratePerPulse\": 0.05,\n  \"roundingMode\": \"UPPER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Pulse",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/update?id=1", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","update"], "query": [{ "key": "id", "value": "1" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ratePackageId\": 1,\n  \"pulseName\": \"Voice Pulse 60s Updated\",\n  \"pulseUnit\": \"SECONDS\",\n  \"pulseValue\": 60.0,\n  \"ratePerPulse\": 0.06,\n  \"roundingMode\": \"UPPER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Pulse",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/delete?id=1", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","delete"], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get All Pulses (Paginated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/getAll", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","getAll"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 0,\n  \"pageSize\": 10,\n  \"sortOrder\": 1,\n  \"sortBy\": \"id\",\n  \"filters\": [],\n  \"status\": \"\",\n  \"filterBy\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Pulse List (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/getList", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","getList"] }
+          }
+        },
+        {
+          "name": "Get Pulse List By Type",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/getList/VOICE", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","getList","VOICE"] }
+          }
+        },
+        {
+          "name": "Get Pulse By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/pulsemanagement/1", "host": ["{{baseUrl}}"], "path": ["pulsemanagement","1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Rated Record",
+      "item": [
+        {
+          "name": "Get Rated Record By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rated-records/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rated-records","1"] }
+          }
+        },
+        {
+          "name": "Delete Rated Record",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rated-records/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rated-records","1"] }
+          }
+        },
+        {
+          "name": "Get Rated Record Column Names",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rated-records/columns", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rated-records","columns"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Rated Record Distribution",
+      "item": [
+        {
+          "name": "Create Rated Record Distribution",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/rated-record-distributions/save", "host": ["{{baseUrl}}"], "path": ["rated-record-distributions","save"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kafkaTopicName\": \"rated-records-topic\",\n  \"isEnabled\": true,\n  \"key\": \"{\\\"type\\\":\\\"rated\\\"}\",\n  \"value\": \"{\\\"format\\\":\\\"json\\\"}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Rated Record Distribution By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/rated-record-distributions/1", "host": ["{{baseUrl}}"], "path": ["rated-record-distributions","1"] }
+          }
+        },
+        {
+          "name": "Get All Rated Record Distributions (Paginated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/rated-record-distributions/getAll", "host": ["{{baseUrl}}"], "path": ["rated-record-distributions","getAll"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 0,\n  \"pageSize\": 10,\n  \"sortOrder\": 1,\n  \"sortBy\": \"id\",\n  \"filters\": [],\n  \"status\": \"\",\n  \"filterBy\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Rated Record Distribution",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/rated-record-distributions/1", "host": ["{{baseUrl}}"], "path": ["rated-record-distributions","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kafkaTopicName\": \"rated-records-topic-updated\",\n  \"isEnabled\": false,\n  \"key\": \"{\\\"type\\\":\\\"rated\\\"}\",\n  \"value\": \"{\\\"format\\\":\\\"avro\\\"}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Rated Record Distribution",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/rated-record-distributions/1", "host": ["{{baseUrl}}"], "path": ["rated-record-distributions","1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Rate Package",
+      "item": [
+        {
+          "name": "Create Rate Package",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/save", "host": ["{{baseUrl}}"], "path": ["ratepackage","save"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packageName\": \"Data Package 1GB\",\n  \"serviceType\": \"DATA\",\n  \"rate\": \"10.00\",\n  \"rateUnit\": \"GB\",\n  \"roundingMode\": \"UPPER\",\n  \"effectiveDate\": \"2024-01-01T00:00:00\",\n  \"expiryDate\": \"2024-12-31T23:59:59\",\n  \"pulseManagement\": 1,\n  \"isPulseApplied\": true,\n  \"pulseId\": 1,\n  \"packageType\": \"MONETARY\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Rate Package",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/update?id=1", "host": ["{{baseUrl}}"], "path": ["ratepackage","update"], "query": [{ "key": "id", "value": "1" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packageName\": \"Data Package 1GB Updated\",\n  \"serviceType\": \"DATA\",\n  \"rate\": \"12.00\",\n  \"rateUnit\": \"GB\",\n  \"roundingMode\": \"UPPER\",\n  \"effectiveDate\": \"2024-01-01T00:00:00\",\n  \"expiryDate\": \"2024-12-31T23:59:59\",\n  \"pulseManagement\": 1,\n  \"isPulseApplied\": true,\n  \"pulseId\": 1,\n  \"packageType\": \"MONETARY\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Rate Package",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/delete?id=1", "host": ["{{baseUrl}}"], "path": ["ratepackage","delete"], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get All Rate Packages (Paginated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/getAll", "host": ["{{baseUrl}}"], "path": ["ratepackage","getAll"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 0,\n  \"pageSize\": 10,\n  \"sortOrder\": 1,\n  \"sortBy\": \"id\",\n  \"filters\": [],\n  \"status\": \"\",\n  \"filterBy\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Rate Package List (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/getList", "host": ["{{baseUrl}}"], "path": ["ratepackage","getList"] }
+          }
+        },
+        {
+          "name": "Get Rate Package By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackage/1", "host": ["{{baseUrl}}"], "path": ["ratepackage","1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Rate Package Group",
+      "item": [
+        {
+          "name": "Create Rate Package Group",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/save", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","save"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"Premium Data Group\",\n  \"description\": \"Group for premium data packages\",\n  \"effectiveDate\": \"2024-01-01T00:00:00\",\n  \"expiryDate\": \"2024-12-31T23:59:59\",\n  \"isDeleted\": false,\n  \"ratePackageGroupMappingDTOS\": [\n    {\n      \"ratePackageId\": 1,\n      \"zoneMappingId\": 1,\n      \"packageType\": \"MONETARY\",\n      \"effectiveDate\": \"2024-01-01T00:00:00\",\n      \"expiryDate\": \"2024-12-31T23:59:59\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Rate Package Group",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/update?id=1", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","update"], "query": [{ "key": "id", "value": "1" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"Premium Data Group Updated\",\n  \"description\": \"Updated description\",\n  \"effectiveDate\": \"2024-01-01T00:00:00\",\n  \"expiryDate\": \"2025-12-31T23:59:59\",\n  \"isDeleted\": false,\n  \"ratePackageGroupMappingDTOS\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Rate Package Group",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/delete?id=1", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","delete"], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get All Rate Package Groups (Paginated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/getAll", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","getAll"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 0,\n  \"pageSize\": 10,\n  \"sortOrder\": 1,\n  \"sortBy\": \"groupId\",\n  \"filters\": [],\n  \"status\": \"\",\n  \"filterBy\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Rate Package Group List (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/getList", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","getList"] }
+          }
+        },
+        {
+          "name": "Get Rate Package Group List By Service Type",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/getList/DATA", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","getList","DATA"] }
+          }
+        },
+        {
+          "name": "Get Rate Package Group By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/ratepackagegroup/1", "host": ["{{baseUrl}}"], "path": ["ratepackagegroup","1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Rating Engine",
+      "item": [
+        {
+          "name": "Get Status",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/status", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","status"] }
+          }
+        },
+        {
+          "name": "Get Health",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/health", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","health"] }
+          }
+        },
+        {
+          "name": "Get Config",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/config", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","config"] }
+          }
+        },
+        {
+          "name": "Get Customer Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/customer/1/statistics", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","customer","1","statistics"] }
+          }
+        },
+        {
+          "name": "Get Concurrent Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/concurrent-stats", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","concurrent-stats"] }
+          }
+        },
+        {
+          "name": "Reset Concurrent Stats",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rating-engine/concurrent-stats/reset", "host": ["{{baseUrl}}"], "path": ["api","rating-engine","concurrent-stats","reset"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "ReRate Request",
+      "item": [
+        {
+          "name": "Create ReRate Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"auditName\": \"Monthly ReRate Jan 2024\",\n  \"fetchQuery\": \"SELECT * FROM rated_records WHERE month='JAN'\",\n  \"status\": \"NEW\",\n  \"enable\": true,\n  \"remark\": \"Rerating due to tariff change\",\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-01-31\",\n  \"parameters\": [\n    { \"parameterField\": \"customerId\", \"parameterValue\": \"1001\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update ReRate Request",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"auditName\": \"Monthly ReRate Jan 2024 Updated\",\n  \"fetchQuery\": \"SELECT * FROM rated_records WHERE month='JAN'\",\n  \"status\": \"PROCESSING\",\n  \"enable\": true,\n  \"remark\": \"Updated remark\",\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-01-31\",\n  \"parameters\": [\n    { \"parameterField\": \"customerId\", \"parameterValue\": \"1001\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete ReRate Request",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/1", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","1"] }
+          }
+        },
+        {
+          "name": "Fetch All ReRate Requests",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests"] }
+          }
+        },
+        {
+          "name": "Fetch ReRate Requests (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/page?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","page"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Search ReRate Requests (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/search?status=NEW&page=0&size=10", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","search"], "query": [{ "key": "status", "value": "NEW" }, { "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Search ReRate Requests (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/search/all?status=NEW", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","search","all"], "query": [{ "key": "status", "value": "NEW" }] }
+          }
+        },
+        {
+          "name": "Edit ReRate Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/editStatusAs/COMPLETED/for/REQ-001", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","editStatusAs","COMPLETED","for","REQ-001"] }
+          }
+        },
+        {
+          "name": "Refresh Rate Package Group Mapping Registry",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/refreshRatePackageGroupMappingRegistry", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","refreshRatePackageGroupMappingRegistry"] }
+          }
+        },
+        {
+          "name": "Refresh Rate Package Group Registry",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/refreshRatePackageGroupRegistry", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","refreshRatePackageGroupRegistry"] }
+          }
+        },
+        {
+          "name": "Refresh Rate Package Registry",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/refreshRatePackageRegistry", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","refreshRatePackageRegistry"] }
+          }
+        },
+        {
+          "name": "Refresh Pulse Registry",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/refreshPulseRegistry", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","refreshPulseRegistry"] }
+          }
+        },
+        {
+          "name": "Refresh Rated Record Distribution Registry",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/refreshRatedRecordDistributionRegistry", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","refreshRatedRecordDistributionRegistry"] }
+          }
+        },
+        {
+          "name": "Fetch Error Config Check Result",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/ocs/rerate-requests/fetchErrorConfigCheckResult/0/10", "host": ["{{baseUrl}}"], "path": ["api","v1","ocs","rerate-requests","fetchErrorConfigCheckResult","0","10"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Zone Management",
+      "item": [
+        {
+          "name": "Create Zone",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/save", "host": ["{{baseUrl}}"], "path": ["api","zones","save"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zoneName\": \"Zone A\",\n  \"prefixPattern\": \"60\",\n  \"description\": \"Malaysia zone\",\n  \"minLength\": 10,\n  \"maxLength\": 12\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Zone",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/update?id=1", "host": ["{{baseUrl}}"], "path": ["api","zones","update"], "query": [{ "key": "id", "value": "1" }] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zoneName\": \"Zone A Updated\",\n  \"prefixPattern\": \"601\",\n  \"description\": \"Malaysia mobile zone\",\n  \"minLength\": 10,\n  \"maxLength\": 12\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Zone",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/delete?id=1", "host": ["{{baseUrl}}"], "path": ["api","zones","delete"], "query": [{ "key": "id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Get All Zones (Paginated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/getAll", "host": ["{{baseUrl}}"], "path": ["api","zones","getAll"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 0,\n  \"pageSize\": 10,\n  \"sortOrder\": 1,\n  \"sortBy\": \"id\",\n  \"filters\": [],\n  \"status\": \"\",\n  \"filterBy\": \"\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Zone List (No Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/getList", "host": ["{{baseUrl}}"], "path": ["api","zones","getList"] }
+          }
+        },
+        {
+          "name": "Get Zone By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/zones/1", "host": ["{{baseUrl}}"], "path": ["api","zones","1"] }
+          }
+        }
+      ]
+    }
+
+  ]
+}

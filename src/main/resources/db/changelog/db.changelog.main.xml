@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd
+http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-3.8.xsd">
+
+    <include file="classpath:db/changelog/db.changelog-master.xml"/>
+    <include file="classpath:db/changelog/db.changelog-roles-entry.xml"/>
+<!--    <include file="classpath:db/changelog/db.changelog-acl-menu.xml"/>-->
+    <include file="classpath:db/changelog/db.changelog-acl-entry.xml"/>
+    <include file="classpath:db/changelog/db.changelog.triggers.xml"/>
+    <include file="classpath:db/changelog/db.changelog.ratingengine.xml"/>
+
+    <include file="classpath:db/changelog/db.changelog-sms-voice-entry.xml"/>
+    <include file="classpath:db/changelog/tblmtax.xml"/>
+    <include file="classpath:db/changelog/tblmservices.xml"/>
+    <include file="classpath:db/changelog/tblcharges.xml"/>
+    <include file="classpath:db/changelog/tblmtiertax.xml"/>
+    <include file="classpath:db/changelog/tblmslabtax.xml"/>
+    <include file="classpath:db/changelog/tblm_vendor.xml"/>
+    <include file="classpath:db/changelog/tblm_attribute.xml"/>
+    <include file="classpath:db/changelog/tbltcustomerservicemapping.xml"/>
+    <include file="classpath:db/changelog/tblmcustomers_liquibase_changeset.xml"/>
+
+</databaseChangeLog>
